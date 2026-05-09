@@ -10,6 +10,7 @@ const Message = require("./models/Message");
 const messageRoutes = require("./routes/messageRoutes");
 const contactRoutes = require("./routes/contactRoutes");
 const authRoutes = require("./routes/authRoutes");
+const statusRoutes = require("./routes/statusRoutes")
 const verifyAccessToken = require("./middleware/authMiddleware");
 
 const app = express();
@@ -18,7 +19,7 @@ app.use(express.json());
 const cookieParser = require("cookie-parser");
 app.use(cookieParser());
 
-const allowedOrigins = ["http://localhost:3000", "http://localhost:3001"];
+const allowedOrigins = ["http://localhost:3000", "https://talk-chat-app.netlify.app"];
 app.use(cors({
   origin: (origin, callback) => {
     if (!origin || allowedOrigins.includes(origin)) callback(null, true);
@@ -33,6 +34,7 @@ app.use("/api", contactRoutes);
 app.use("/api", messageRoutes)
 app.use("/api", authRoutes);
 app.use("/uploads", express.static("uploads"));
+app.use("/api", statusRoutes);
 
 // Root route
 app.get("/", (req, res) => {
